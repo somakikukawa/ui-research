@@ -54,5 +54,5 @@ done < <(find "$src_dir" -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '
 printf '\n}\n' >> "$json"
 count=$(grep -c '"width"' "$json" || true)
 size=$(du -sh "$out_dir" | cut -f1)
-echo "変換した画像: $count 枚（合計 $size）→ $out_dir"
+echo "変換した画像: $count 枚（合計 ${size}）→ $out_dir"
 echo "寸法: $json"

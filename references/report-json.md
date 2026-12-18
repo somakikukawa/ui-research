@@ -17,7 +17,7 @@ JSON は Python のスクリプトで組み立てて `json.dump` で書き出す
 
 ```json
 {
-  "title": "差分ビュー UI 調査",                  // <title> と見出し。他の Artifact と見分けられる名前
+  "title": "差分ビュー UI 調査",                  // <title> と見出し。調査対象が分かる名前
   "eyebrow": "UI 調査 · 2026-11-29 時点",
   "description": "一覧のカードに出る 1 文",
   "lede": ["目的と範囲を 1〜2 文", {"text": "…", "source_ids": []}],

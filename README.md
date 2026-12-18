@@ -1,6 +1,6 @@
 # ui-research
 
-似た製品の UI を論点ごとに比べ、実際の画面のスクショ・型の比較図・論点×製品マトリクス・示唆を載せた 1 つの HTML レポートにする Claude Code のスキルです。
+似た製品の UI を論点ごとに比べ、実際の画面のスクショ・型の比較図・論点×製品マトリクス・示唆を載せた 1 つの HTML レポートにするスキルです。Agent Skills 形式で、Codex と Claude Code で使えます。
 
 画面を作る・直す・決める前に「他の製品はどう見せているか」を、文字の説明ではなく画面で見比べられるようにします。
 
@@ -13,11 +13,11 @@
 | 1 つの UI パターンの深掘り | 「一括操作の UI を A/B/Cのアプリ で比べて」 |
 | 社内向けの提案・共有資料 | 「他社はこうしている、をチームに見せる資料を作って」 |
 
-「UI を調べて」「競合の画面を比べて」「UI 調査」「/ui-research」などで呼び出されます。
+「UI を調べて」「競合の画面を比べて」などの依頼で使えます。
 
 ## できあがるもの
 
-1 つの HTML ファイル（画像は埋め込み済み）。Claude の Artifact としてそのまま公開できます。
+画像を埋め込んだ 1 つの HTML ファイルです。ブラウザで直接開けます。
 
 - 結論のカードと、主な問いへの案
 - 製品の地図・論点の早見表
@@ -29,15 +29,30 @@
 
 ## 入れ方
 
+### Codex
+
 ```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/somakikukawa/ui-research.git ~/.agents/skills/ui-research
+```
+
+Codex CLI では `$ui-research` で指定できます。
+
+### Claude Code
+
+```bash
+mkdir -p ~/.claude/skills
 git clone https://github.com/somakikukawa/ui-research.git ~/.claude/skills/ui-research
 ```
 
-### 必要なもの
+Claude Code では `/ui-research` で指定できます。
 
+## 必要なもの
+
+- Bash（画像の準備スクリプト）
 - Python 3.9 以上（描画スクリプト。追加のパッケージは不要）
 - 画像の変換に `cwebp`、`magick`（ImageMagick）、`sips`（macOS）のどれか。無ければ元の画像のまま埋め込む
-- 調査にはサブエージェント（Agent ツール）と Web 検索・取得が使える環境
+- 調査には Web 検索・ページの閲覧・画像の保存と表示が使える環境。サブエージェントは任意
 
 ## 中身
 
@@ -53,7 +68,7 @@ assets/report/              レポートの CSS と JavaScript
 scripts/
   prepare_images.sh         画像を WebP（長辺 1600px）にそろえる
   render_report.py          JSON → 画像を埋め込んだ 1 つの HTML ＋ 構造の検査
-evals/                      スキルのテスト（skill-creator / claude plugin eval の形）
+evals/                      調査課題と採点基準
 ```
 
 ## レポートを描く
